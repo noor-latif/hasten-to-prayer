@@ -1,0 +1,188 @@
+/* Bönetider · Göteborg — "Kommande" (upcoming.js): the next fasting day and the days to the next
+   Eid or event. On the front under the day, and at the top of /kalender. The quiet rows
+   of the ground, in a soft card; each row carries the moon of that evening, because the Hijri day
+   is the moon's age (the white days are the full moon). Gold only for what is today. */
+
+.up {
+  display: grid;
+  padding: 4px 18px 10px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-front);
+}
+
+:root[data-theme='dawn'] .up {
+  background: rgb(255 255 255 / 0.55);
+}
+
+.up[hidden] {
+  display: none;
+}
+
+.up-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.up-heading {
+  font: 600 17px/1.25 var(--font-front);
+  letter-spacing: -0.005em;
+}
+
+.up-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin-inline-end: -6px;
+  padding-inline: 6px 0;
+  border-radius: 10px;
+  color: var(--ink);
+  font: 600 14px/1 var(--font-front);
+  text-decoration: none;
+}
+
+.up-chev {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--soft);
+}
+
+.up-chev svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.up-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.up-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A caption across the card, as the Iqamah caption runs across the five. */
+.up-cap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2px;
+  font: 400 12.5px/1.3 var(--font-front);
+  color: var(--soft);
+}
+
+.up-cap::before,
+.up-cap::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+
+.up-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.up-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 56px;
+  padding-block: 7px;
+}
+
+.up-row + .up-row {
+  border-top: 1px solid var(--line);
+}
+
+.up-ico {
+  width: 24px;
+  height: 24px;
+  color: var(--soft);
+}
+
+.up-ico svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.up-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.up-title {
+  font: 500 15.5px/1.3 var(--font-front);
+  color: var(--ink);
+}
+
+.up-sub {
+  font: 400 13.5px/1.35 var(--font-front);
+  color: var(--soft);
+}
+
+.up-hijri,
+.up-est {
+  white-space: nowrap;
+}
+
+.up-when {
+  font: 500 14px/1.3 var(--font-front);
+  color: var(--soft);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Today: a fast today, Ramadan, an event today. The one accent. */
+.up-row[data-now] :is(.up-ico, .up-title, .up-when) {
+  color: var(--gold);
+}
+
+/* The moon of that evening: the lit part in the row's colour, the rest a faint disc. */
+.mn-lit {
+  fill: currentColor;
+}
+
+.mn-dark {
+  fill: currentColor;
+  fill-opacity: 0.12;
+}
+
+.mn-rim {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.4;
+  stroke-width: 1;
+}
+
+/* Gryning: a pale moon on the light ground, lit in moonlight cream, with a hairline round it. */
+:root[data-theme='dawn'] .mn-lit {
+  fill: #f7e3b0;
+}
+
+:root[data-theme='dawn'] .mn-dark {
+  fill-opacity: 0.2;
+}
+
+:root[data-theme='dawn'] .mn-rim {
+  stroke-opacity: 0.7;
+}
+
+@media (forced-colors: active) {
+  .up {
+    border: 1px solid CanvasText;
+  }
+}

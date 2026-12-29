@@ -1,0 +1,1336 @@
+/* Bönetider · Göteborg — the front of the page (front.js) and the sky behind it (sky.js).
+
+   Siluett: the city, one calm card with the next prayer, Göteborg's skyline with the moon over
+   it, and the day on the ground below: the five prayers in one row, their Iqamah, the rest of the
+   day and the sun's path. The page is one landscape: sky, skyline, ground. */
+
+@property --s1 { syntax: '<color>'; inherits: true; initial-value: #070d1f; }
+@property --s2 { syntax: '<color>'; inherits: true; initial-value: #0e1935; }
+@property --s3 { syntax: '<color>'; inherits: true; initial-value: #1c2c52; }
+
+/* ═══ Page frame ══════════════════════════════════════════════════════════ */
+
+:root {
+  --col: 460px;
+  --pad: 22px;
+  --gold-sky: #f4d7a4;
+  --gutter: max(var(--pad), calc((100% - var(--col)) / 2));
+  --font-front: 'Rubik', ui-rounded, system-ui, sans-serif;
+  --soft: #b4bfd3;
+  --canvas: #070d1c;
+  --ground: #070d1c;
+}
+
+:root[data-theme='dawn'] {
+  --gold-sky: var(--gold);
+  --soft: #36435b;
+  --canvas: #f4f1ec;
+  --ground: #f4f1ec;
+}
+
+body[data-mode='page'] #w-main,
+body[data-mode='slot'] .front {
+  display: none;
+}
+
+.front {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.front > :not(.fr-scene, .fr-horizon, .sr-only) {
+  padding-inline: var(--gutter);
+}
+
+.front[data-state='loading'] > :not(.fr-head, .fr-scene, .fr-horizon, .fr-empty) {
+  visibility: hidden;
+}
+
+/* The rest of the page speaks with the front's voice; the widget previews keep the widgets' own. */
+.home,
+.colophon,
+.install-banner {
+  --font-serif: var(--font-front);
+  --font-sans: var(--font-front);
+  font-family: var(--font-front);
+}
+
+/* The install card in the page (widget.js moves it to the top of the ground under the day): it
+   never floats over the prayer times. A note in the installed app still floats at the bottom. */
+.install-banner[data-place='inline'] {
+  position: static;
+  max-width: none;
+  margin: 0 0 14px;
+  border-color: var(--line);
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+:root[data-theme='dawn'] .install-banner[data-place='inline'] {
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: none;
+}
+
+.home :is(.w, .snap) {
+  --font-serif: 'Lora', 'New York', ui-serif, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+/* ═══ The sky ═════════════════════════════════════════════════════════════
+   Three colours from the top to the horizon, by phase. Skymning stays a night sky at every hour,
+   only deeper or warmer; Gryning is a real morning: blue enough for white clouds to show. */
+
+.fr-scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--s1), var(--s2) 52%, var(--s3));
+  transition: --s1 2.4s ease, --s2 2.4s ease, --s3 2.4s ease;
+}
+
+:root[data-sky='instant'] .fr-scene {
+  transition: none;
+}
+
+.fr-scene { --s1: #070d1f; --s2: #0e1935; --s3: #1f3059; }
+.fr-scene[data-phase='dawn'] { --s1: #0b1433; --s2: #232d5e; --s3: #6b567e; }
+.fr-scene[data-phase='sunrise'] { --s1: #101d42; --s2: #34416f; --s3: #a4736f; }
+.fr-scene[data-phase='low'] { --s1: #10204a; --s2: #2c4675; --s3: #7d7c93; }
+.fr-scene[data-phase='day'] { --s1: #10234c; --s2: #264a7e; --s3: #5a82b0; }
+.fr-scene[data-phase='sunset'] { --s1: #101a40; --s2: #3d3a69; --s3: #b0705f; }
+.fr-scene[data-phase='dusk'] { --s1: #0a1230; --s2: #272a59; --s3: #74506f; }
+
+:root[data-theme='dawn'] .fr-scene { --s1: #a5bfe2; --s2: #cbdaee; --s3: #eee3e8; }
+:root[data-theme='dawn'] .fr-scene[data-phase='dawn'] { --s1: #a9bde4; --s2: #d8cee5; --s3: #f9d4c8; }
+:root[data-theme='dawn'] .fr-scene[data-phase='sunrise'] { --s1: #9cc1e9; --s2: #dcd8e6; --s3: #fccfad; }
+:root[data-theme='dawn'] .fr-scene[data-phase='low'] { --s1: #8fbdeb; --s2: #bfd9f1; --s3: #fbe2c3; }
+:root[data-theme='dawn'] .fr-scene[data-phase='day'] { --s1: #86b8ec; --s2: #b5d7f4; --s3: #e8f1f5; }
+:root[data-theme='dawn'] .fr-scene[data-phase='sunset'] { --s1: #9dbae3; --s2: #e4cdd6; --s3: #fcc19c; }
+:root[data-theme='dawn'] .fr-scene[data-phase='dusk'] { --s1: #a2b3dd; --s2: #d0c4de; --s3: #f1c6c0; }
+
+.sky,
+.sky-stars,
+.sky-clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sky-stars {
+  opacity: 0;
+  transition: opacity 2.4s ease;
+  -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent);
+  mask-image: linear-gradient(180deg, #000 45%, transparent);
+}
+
+.fr-scene[data-phase='night'] .sky-stars { opacity: 1; }
+.fr-scene[data-phase='dusk'] .sky-stars { opacity: 0.7; }
+.fr-scene[data-phase='dawn'] .sky-stars { opacity: 0.5; }
+:root[data-theme='dawn'] .sky-stars { display: none; }
+
+.sky-drift,
+.sky-drift img,
+.sky-cloud-layer,
+.sky-cloud-layer img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+}
+
+.sky-drift {
+  will-change: transform;
+}
+
+.sky-drift img {
+  will-change: opacity;
+}
+
+/* Clouds: two layers at two speeds, left to right, on the compositor. In Skymning the same
+   clouds are thin and moonlit. */
+.sky-clouds {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+  mask-image: linear-gradient(180deg, #000 70%, transparent);
+}
+
+.sky-cloud-layer {
+  animation: sky-clouds var(--t, 60s) linear infinite;
+  will-change: transform;
+}
+
+:root[data-theme='dusk'] .sky-clouds {
+  opacity: 0.1;
+}
+
+.fr-scene[data-offscreen] .sky-cloud-layer {
+  animation-play-state: paused;
+}
+
+@keyframes sky-clouds {
+  from { transform: translate3d(calc(-1 * var(--w, 50%)), 0, 0); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-cloud-layer { animation: none; }
+}
+
+/* ═══ The head ════════════════════════════════════════════════════════════
+   The city, the Notiser bell and the theme on one line; under the city, a small toggle between
+   its two timetables, about the size the mosque's name had as a subtitle. */
+
+.fr-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 0;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+
+.fr-place-h {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  font: inherit;
+}
+
+.fr-city {
+  font: 600 22px/1.2 var(--font-front);
+  letter-spacing: -0.01em;
+}
+
+/* The mosque when the city has one timetable, or "Beräknade tider" when the times are calculated. */
+.fr-source {
+  font: 500 13px/1.3 var(--font-front);
+  color: var(--soft);
+}
+
+.fr-source[hidden] {
+  display: none;
+}
+
+/* ── The timetable toggle ──────────────────────────────────────────────────
+   A small segmented control: two native radios, a quiet track, and a thumb that slides under the
+   chosen name. Each half is as wide as its name. While notifications are on, a bell sits in the
+   chosen half: the timetable you see is the one that notifies you. */
+
+.fr-toggle {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-grid;
+  grid-auto-flow: column;
+  max-width: 100%;
+  min-width: 0;
+  margin: -2px 0 0 -3px;
+  padding: 2px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.fr-toggle[hidden] {
+  display: none;
+}
+
+:root[data-theme='dawn'] .fr-toggle {
+  background: rgb(255 255 255 / 0.38);
+  box-shadow: inset 0 0 0 1px rgb(22 34 58 / 0.08);
+}
+
+.fr-seg-thumb {
+  position: absolute;
+  inset: 2px auto 2px 0;
+  width: var(--w, 50%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.16);
+  box-shadow: 0 1px 2px rgb(2 6 18 / 0.25);
+  translate: var(--x, 2px) 0;
+}
+
+.fr-toggle[data-ready] .fr-seg-thumb {
+  transition:
+    translate 0.28s var(--ease-out),
+    width 0.28s var(--ease-out);
+}
+
+:root[data-theme='dawn'] .fr-seg-thumb {
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(22 34 58 / 0.16);
+}
+
+.fr-seg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: var(--soft);
+  font: 500 13px/1.2 var(--font-front);
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.2s ease;
+}
+
+/* A taller target than the pill looks: the head has the room above and below it. */
+.fr-seg::after {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+.fr-seg-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.fr-seg:has(input:checked) {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* The bell takes room only in the chosen half, and only while notifications are on. */
+.fr-seg-bell {
+  display: none;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 5px;
+}
+
+.fr-seg-bell svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fr-seg-bell .b-body path:first-child {
+  fill: currentColor;
+}
+
+.fr-seg-bell .b-slash {
+  display: none;
+}
+
+.fr-toggle[data-follow='on'] .fr-seg:has(input:checked) .fr-seg-bell {
+  display: block;
+  animation: fr-seg-bell-in 0.32s var(--ease-out) both;
+}
+
+@keyframes fr-seg-bell-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+/* The radio stays a real, focusable radio; the label is its face. */
+.fr-seg input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fr-seg:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.fr-seg:active .fr-seg-name {
+  scale: 0.97;
+}
+
+/* ── After a switch while notifications are on ─────────────────────────────
+   A note just under the toggle, over the top of the card for a few seconds: which timetable the
+   notifications follow now, and Ångra. */
+
+.fr-follow-toast {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 8px);
+  left: calc(var(--gutter) - 3px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: max-content;
+  max-width: min(calc(100% - 2 * var(--gutter) + 6px), 380px);
+  padding: 6px 6px 6px 14px;
+  border-radius: 16px;
+  background: rgb(13 21 44 / 0.94);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+  box-shadow: 0 10px 30px rgb(2 6 18 / 0.45), inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  color: var(--ink);
+  opacity: 0;
+  translate: 0 -6px;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    translate 0.28s var(--ease-out),
+    visibility 0s linear 0.28s;
+}
+
+.fr-follow-toast[data-open='true'] {
+  opacity: 1;
+  translate: 0 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 0.2s ease,
+    translate 0.28s var(--ease-out);
+}
+
+:root[data-theme='dawn'] .fr-follow-toast {
+  background: rgb(255 255 255 / 0.97);
+  box-shadow: 0 10px 30px rgb(22 34 58 / 0.18), inset 0 0 0 1px rgb(22 34 58 / 0.08);
+}
+
+.fr-follow-toast > svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+.fr-follow-text {
+  margin: 0;
+  font: 500 13.5px/1.35 var(--font-front);
+}
+
+.fr-follow-undo {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--ink);
+  font: 600 13.5px/1 var(--font-front);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:root[data-theme='dawn'] .fr-follow-undo {
+  background: rgb(22 34 58 / 0.07);
+}
+
+.fr-follow-undo:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-toggle[data-ready] .fr-seg-thumb,
+  .fr-seg,
+  .fr-follow-toast,
+  .fr-follow-toast[data-open='true'] {
+    transition: none;
+  }
+
+  .fr-toggle[data-follow='on'] .fr-seg:has(input:checked) .fr-seg-bell {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .fr-seg:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+
+  .fr-follow-toast {
+    border: 1px solid CanvasText;
+  }
+}
+
+.front .theme-toggle {
+  margin: 0 -4px 0 0;
+}
+
+.front .theme-toggle,
+:root[data-theme='dawn'] .front .theme-toggle {
+  border-color: transparent;
+  background: rgb(255 255 255 / 0.1);
+  color: var(--ink);
+}
+
+:root[data-theme='dawn'] .front .theme-toggle {
+  background: rgb(255 255 255 / 0.5);
+}
+
+.fr-empty {
+  margin-top: 40px;
+  font: 500 17px/1.4 var(--font-front);
+  text-align: center;
+}
+
+/* ═══ Controls ════════════════════════════════════════════════════════════ */
+
+.fr-ico svg,
+.fr-bell svg,
+.fr-step svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The bell: solid = on; crossed = off while others are on; a quiet outline before any are used. */
+.fr-bell {
+  width: 44px;
+  height: 44px;
+  padding: 10.5px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out), color 0.2s ease;
+}
+
+.fr-bell svg {
+  transform-origin: 50% 12%;
+}
+
+.fr-bell:active {
+  transform: scale(0.9);
+}
+
+.b-slash {
+  visibility: hidden;
+}
+
+.fr-bell[data-bell='on'] {
+  color: var(--ink);
+}
+
+.fr-bell[data-bell='on'] .b-body path:first-child {
+  fill: currentColor;
+}
+
+.fr-bell[data-bell='off'] .b-slash {
+  visibility: visible;
+}
+
+/* The day on the ground: its date and Hijri date, Idag when browsing, ‹ ›. */
+.fr-bar {
+  display: flex;
+  align-items: center;
+}
+
+.fr-dates {
+  flex: 1;
+  min-width: 0;
+}
+
+.fr-date {
+  font: 600 18px/1.3 var(--font-front);
+  letter-spacing: -0.005em;
+}
+
+.fr-hijri {
+  font: 500 13.5px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.fr-step {
+  width: 44px;
+  height: 44px;
+  padding: 11.5px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms var(--ease-out);
+}
+
+.fr-step:last-child {
+  margin-right: -10px;
+}
+
+.fr-step:active {
+  transform: scale(0.9);
+}
+
+.fr-today {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font: 600 13.5px/1 var(--font-front);
+  cursor: pointer;
+}
+
+:is(.fr-bell, .fr-step, .fr-today, .fr-month):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* ═══ The card ════════════════════════════════════════════════════════════
+   The next prayer, always the live one: Nästa bön, its name, its time large, the countdown. */
+
+.fr-hero {
+  position: relative;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.fr-next {
+  display: grid;
+  justify-items: center;
+  padding: 20px 16px;
+  border-radius: 26px;
+  background: rgb(7 13 31 / 0.3);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+:root[data-theme='dawn'] .fr-next {
+  background: rgb(255 255 255 / 0.42);
+}
+
+.fr-kicker { font: 400 15px/1.3 var(--font-front); color: var(--soft); }
+.fr-name { font: 600 25px/1.25 var(--font-front); margin-top: 4px; }
+.fr-time { font: 700 76px/1.08 var(--font-front); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.fr-count { font: 400 16px/1.3 var(--font-front); margin-top: 4px; }
+
+/* A short phone (about 360×600): the card tightens a little, so the five and their Iqamah still fit. */
+@media (max-height: 620px) {
+  .fr-next { padding-block: 12px; }
+  .fr-time { font-size: 64px; }
+}
+
+/* The iqamah of the prayer that has just begun, apart from the next prayer so neither is read as
+   the other. It hangs in the sky under the card and takes no room of its own. */
+.fr-now-iqamah {
+  position: absolute;
+  inset: calc(100% + 10px) var(--gutter) auto;
+  font: 500 15px/1.3 var(--font-front);
+  color: var(--gold-sky);
+}
+
+/* ═══ The skyline ═════════════════════════════════════════════════════════
+   Göteborg stands on the ground below it. It is the part that gives way on a short screen, so the
+   card, the five and their Iqamah always fit on the first one at 390×675. */
+
+.fr-horizon {
+  position: relative;
+  height: clamp(80px, calc(100svh - 525px), 170px);
+  margin-bottom: -1px;
+}
+
+.fr-skyline {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fr-skyline .sk-far { fill: #1b2a4e; opacity: 0.75; }
+.fr-skyline .sk-near { fill: var(--ground); }
+.fr-skyline .sk-line { fill: none; stroke: var(--ground); stroke-width: 1.8; }
+.fr-skyline .sk-hair { fill: none; stroke: var(--ground); stroke-width: 0.7; opacity: 0.85; }
+.fr-skyline .sk-windows { fill: #f0c878; }
+
+/* Gryning: the city in morning haze, blue against the peach, sinking into the pale ground. */
+[data-theme='dawn'] .fr-skyline .sk-far { fill: #c2cfe4; opacity: 0.9; }
+[data-theme='dawn'] .fr-skyline .sk-near { fill: #6d87ac; }
+[data-theme='dawn'] .fr-skyline .sk-line,
+[data-theme='dawn'] .fr-skyline .sk-hair { stroke: #6d87ac; }
+[data-theme='dawn'] .fr-skyline .sk-windows { fill: #dbe5f2; }
+
+:root[data-theme='dawn'] .fr-horizon::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 48px;
+  background: linear-gradient(180deg, rgb(244 241 236 / 0), var(--ground) 94%);
+}
+
+/* The moon over Göteborg, where it really is (front.js, paintMoon): across is its azimuth, up its
+   altitude from the rooftops to the card. It stands behind the city, so it sets behind it.
+   Nothing moves: it is redrawn with the page's minute and moves a pixel at most. */
+.fr-moonsky {
+  position: absolute;
+  inset: 8px 8px 22%;
+  pointer-events: none;
+}
+
+.fr-moon {
+  position: absolute;
+  left: calc(var(--x, 0.5) * (100% - 28px));
+  top: calc(var(--y, 1) * (100% - 28px));
+  width: 28px;
+  height: 28px;
+  /* Moonlight, kept close to the disc. */
+  filter: drop-shadow(0 0 5px rgb(250 243 226 / 0.22));
+}
+
+.fr-moon[hidden] {
+  display: none;
+}
+
+/* Gryning: the pale moon of a morning sky, whose dark part is just sky. A hairline of the sky's
+   own deep blue keeps a thin crescent from dissolving into the pale blue. */
+:root[data-theme='dawn'] .fr-moon {
+  filter: drop-shadow(0 0 0.6px rgb(36 56 102 / 0.45)) drop-shadow(0 1px 3px rgb(36 56 102 / 0.12));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fr-moon {
+    transition: opacity 1.2s ease;
+  }
+
+  @starting-style {
+    .fr-moon {
+      opacity: 0;
+    }
+  }
+}
+
+/* ═══ The ground ══════════════════════════════════════════════════════════
+   The viewed day: its date with ‹ ›, the five in one row (icon, name, time, bell; the next one in
+   gold, each with its Iqamah in its foot), then Sista tredjedelen, Soluppgång and the sun's path. */
+
+.fr-day {
+  position: relative;
+  padding-top: 6px;
+  padding-bottom: 8px;
+  background: var(--ground);
+}
+
+.fr-five,
+.fr-extras {
+  list-style: none;
+}
+
+.fr-five {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 5px;
+}
+
+.fr-five {
+  margin-top: 10px;
+}
+
+/* Each prayer a pill: icon, name, time; the pill is the notification switch (Noor, 22 Dec:
+   "a small notification icon on the prayer time pill itself, in the top right corner … toggling it
+   by pressing the prayer time"). */
+.fr-col {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 11px 0 10px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 160ms var(--ease-out);
+}
+
+:root[data-theme='dawn'] .fr-col {
+  background: rgb(255 255 255 / 0.6);
+}
+
+.fr-col:has(.fr-col-tap:active) {
+  transform: scale(0.96);
+}
+
+.fr-col .fr-ico { width: 24px; height: 24px; color: var(--soft); }
+.fr-col .fr-prayer { font: 400 14px/1.2 var(--font-front); color: var(--soft); }
+.fr-col .fr-at { font: 500 18px/1.2 var(--font-front); }
+.fr-col[data-state='next'] :is(.fr-ico, .fr-prayer, .fr-at) { color: var(--gold); }
+
+/* The switch laid over the whole pill, with the bell badge in its top-right corner. */
+.fr-col-tap {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fr-col-tap:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.fr-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 15px;
+  height: 15px;
+}
+
+.fr-badge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2;
+  transform-origin: 50% 12%;
+}
+
+/* Not in use yet: a faint outline. On: a solid bell in ink. Off while others are on: struck through. */
+.fr-col-tap[data-bell='idle'] .fr-badge {
+  opacity: 0.7;
+}
+
+.fr-col-tap[data-bell='on'] {
+  color: var(--ink);
+}
+
+.fr-col-tap[data-bell='on'] .b-body path:first-child {
+  fill: currentColor;
+}
+
+.fr-col-tap[data-bell='off'] .b-slash {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-col {
+    transition: none;
+  }
+
+  .fr-col:has(.fr-col-tap:active) {
+    transform: none;
+  }
+}
+
+/* The narrowest phones: the badge keeps clear of the prayer's icon. */
+@media (max-width: 359px) {
+  .fr-five {
+    column-gap: 3px;
+    margin-inline: -6px;
+  }
+
+  .fr-col .fr-prayer { font-size: 13px; }
+  .fr-col .fr-at { font-size: 17px; }
+
+  .fr-badge {
+    top: 4px;
+    right: 4px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+/* Iqamah inside each pill, in a tinted foot under its own time, so it is read as that prayer's
+   (Noor, 22 Dec: users never guessed the separate row under the five belonged to them; he chose
+   the foot over a hairline). */
+.fr-col:has(.fr-col-iq) {
+  padding-bottom: 0;
+}
+
+.fr-col-iq {
+  display: grid;
+  justify-items: center;
+  justify-self: stretch;
+  gap: 1px;
+  margin-top: 4px;
+  padding: 6px 0 8px;
+  border-radius: 0 0 18px 18px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 1px 0 var(--line);
+  color: var(--soft);
+}
+
+:root[data-theme='dawn'] .fr-col-iq {
+  background: rgb(0 0 0 / 0.04);
+}
+
+.fr-col-iq-cap {
+  font: 500 10.5px/1.2 var(--font-front);
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.fr-col-iq-at {
+  font: 400 15px/1.25 var(--font-front);
+  font-variant-numeric: tabular-nums;
+}
+
+.fr-col[data-state='current'] .fr-col-iq {
+  color: var(--gold);
+}
+
+/* The rest of the day, as Siluett's quiet rows. */
+.fr-extras {
+  margin-top: 14px;
+}
+
+.fr-extra {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 46px;
+  color: var(--soft);
+}
+
+.fr-extra .fr-ico { width: 24px; height: 24px; }
+.fr-extra :is(.fr-prayer, .fr-at) { font: 500 15px/1.25 var(--font-front); }
+.fr-extra[data-state='current'] { color: var(--gold); }
+
+/* The sun's path, with only the next prayer named. */
+.fr-path {
+  position: relative;
+  height: 84px;
+  margin: 22px 0 0;
+}
+
+.fr-path[hidden] {
+  display: none;
+}
+
+.fr-path svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fr-path path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.fp-horizon { stroke: var(--line-strong); }
+.fp-rest { stroke: var(--soft); stroke-opacity: 0.55; stroke-width: 1.4; }
+.fp-third { stroke: var(--ink); stroke-opacity: 0.75; stroke-width: 3.5; }
+.fp-done { stroke: var(--gold-fill); stroke-width: 2; }
+
+.fp-mark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--soft);
+}
+
+.fp-mark[data-next] {
+  width: 10px;
+  height: 10px;
+  background: var(--gold-fill);
+}
+
+.fp-mark b {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  translate: -50% 0;
+  font: 600 13px/1.2 var(--font-front);
+  color: var(--gold);
+}
+
+.fp-mark[data-side='left'] b {
+  left: auto;
+  right: -4px;
+  translate: none;
+}
+
+.fp-sun {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #ffe2a4;
+  box-shadow: 0 0 0 5px rgb(240 200 120 / 0.28), 0 0 22px 6px rgb(240 200 120 / 0.35);
+}
+
+[data-theme='dawn'] .fp-sun {
+  background: #ffd98c;
+  box-shadow: 0 0 0 1.5px #c49a5c, 0 0 18px 4px rgb(240 200 120 / 0.35);
+}
+
+.fp-sun[data-below='true'] {
+  width: 12px;
+  height: 12px;
+  background: var(--ground);
+  border: 2px solid var(--soft);
+  box-shadow: none;
+}
+
+.fp-sun[hidden] {
+  display: none;
+}
+
+.fr-foot {
+  display: flex;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  font: 500 13.5px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.fr-month {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+/* Opens in a new tab: the small arrow out of a box, in the soft colour, like the chevron. */
+.fr-month svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  color: var(--soft);
+}
+
+/* Kommande: under the day, on the ground (upcoming.css draws the card). */
+.fr-up {
+  padding-top: 18px;
+  padding-bottom: 12px;
+  background: var(--ground);
+}
+
+/* The notification settings in the head: a quiet bell like the rows' own, close to the theme
+   switch. Solid once notifications are in use. */
+.fr-notify {
+  margin-inline-end: -10px;
+}
+
+.fr-notify[data-bell='on'] {
+  color: var(--ink);
+}
+
+.fr-notify[data-bell='on'] .b-body path:first-child {
+  fill: currentColor;
+}
+
+@media (forced-colors: active) {
+  .fr-bell[data-bell='on'],
+  .fr-col-tap[data-bell='on'] { color: Highlight; }
+}
+
+/* ═══ Notiser ═════════════════════════════════════════════════════════════
+   A native modal dialog, opened from the bell in the head (or the installed line). A sheet from
+   the bottom on a phone, a card in the middle with room. It shows
+   one step at a time: install, allow, how to turn them back on, or the switches. */
+
+.notify {
+  --sheet: rgb(13 21 44 / 0.96);
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  max-width: none;
+  max-height: min(86svh, 720px);
+  margin: 0;
+  padding: 10px var(--gutter, 20px) calc(18px + env(safe-area-inset-bottom));
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  background: var(--sheet);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow: 0 -12px 40px rgb(2 6 18 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  color: var(--ink);
+  font-family: var(--font-front);
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.2s ease,
+    translate 0.32s var(--ease-out),
+    display 0.32s allow-discrete,
+    overlay 0.32s allow-discrete;
+}
+
+.notify[open] {
+  display: grid;
+  gap: 16px;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@starting-style {
+  .notify[open] {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+:root[data-theme='dawn'] .notify {
+  --sheet: rgb(244 246 251 / 0.97);
+  box-shadow: 0 -12px 40px rgb(22 34 58 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.7);
+}
+
+/* A grabber, so it reads as a sheet. */
+.notify::before {
+  content: '';
+  justify-self: center;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.notify::backdrop {
+  background: rgb(3 7 18 / 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.25s ease, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+.notify[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .notify[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+:root[data-theme='dawn'] .notify::backdrop {
+  background: rgb(22 34 58 / 0.2);
+}
+
+/* The title on its own line beside the close button; the sentence and the switch that turns it on
+   share the next line. */
+.notify .push-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 6px;
+}
+
+.notify .push-head-text {
+  display: contents;
+}
+
+.notify .home-sub {
+  grid-column: 1 / -1;
+  padding-inline-end: 48px;
+  font: 600 22px/1.2 var(--font-front);
+  letter-spacing: -0.01em;
+  outline: none;
+}
+
+.notify .home-note {
+  grid-column: 1;
+}
+
+.notify .switch {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+/* Which timetable the notifications follow, under the sentence and the switch. */
+.notify .push-follow {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--soft);
+  font: 500 13.5px/1.4 var(--font-front);
+}
+
+.notify .home-actions:empty,
+.notify [hidden] {
+  display: none;
+}
+
+.notify-close {
+  position: absolute;
+  top: 20px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.notify-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.notify-close:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (min-width: 600px) {
+  .notify {
+    inset: 0;
+    width: min(440px, calc(100% - 48px));
+    margin: auto;
+    padding: 24px 28px 26px;
+    border-radius: 22px;
+    box-shadow: 0 24px 64px rgb(2 6 18 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.06);
+    translate: 0 10px;
+  }
+
+  @starting-style {
+    .notify[open] {
+      translate: 0 10px;
+    }
+  }
+
+  .notify::before {
+    display: none;
+  }
+
+  .notify-close {
+    top: 16px;
+    right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notify,
+  .notify::backdrop {
+    transition: none;
+  }
+}
+
+/* An idle status line takes no room in the sheet either (it stays in the tree for screen readers). */
+.notify .home-status:empty {
+  position: absolute;
+  min-height: 0;
+}
+
+/* The install step once it is done: a calm line with a tick, and the way to Notiser. */
+.home-done {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font: 600 16px/1.4 var(--font-front);
+}
+
+.home-done svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+}
+
+.btn-icon {
+  width: 18px;
+  height: 18px;
+  margin-inline: -4px 8px;
+}
+
+/* Fasta och högtider: their own section in Notiser, because they come the evening before, not at
+   a prayer. A heading, when the reminder comes, then the switches with what each one covers. */
+.notify .push-cal {
+  margin-top: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 12px;
+}
+
+.notify .push-cal-title {
+  font: 600 17px/1.25 var(--font-front);
+  outline: none;
+}
+
+.notify .push-cal-note {
+  margin-top: 4px;
+  font: 400 14px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.notify .push-cal-list {
+  margin-top: 6px;
+}
+
+.notify .cal-row {
+  align-items: center;
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.notify .cal-row .dot-check {
+  flex: none;
+}
+
+.notify .cal-text {
+  display: grid;
+  gap: 2px;
+}
+
+.notify .cal-label {
+  font: 600 15px/1.3 var(--font-front);
+}
+
+.notify .cal-detail {
+  font: 400 13px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.notify .push-cal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font: 600 14px/1.3 var(--font-front);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.notify .push-cal-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

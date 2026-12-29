@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="sv" data-theme="dusk" data-sky="instant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1220" />
+    <!-- Classic and synchronous on purpose: sets data-theme before the first paint. -->
+    <script src="/theme.js"></script>
+    <title>Månadstabell · Bönetider · Göteborg — Hasten to Prayer</title>
+    <meta name="description" content="Månadens bönetider i Göteborg enligt Islamiska Sunni Centret, att läsa på skärmen eller skriva ut." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2A4A'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23D8B173'/%3E%3Crect x='4' y='19' width='24' height='9' fill='%231B2A4A'/%3E%3Cpath d='M5 19.5h22' stroke='%23F7F4EE' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hasten" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="/widget.css" />
+    <link rel="stylesheet" href="/manad/manad.css" />
+  </head>
+  <body class="month-page">
+    <main class="month-sheet">
+      <header class="month-head">
+        <div class="month-head-top">
+          <a class="month-back" href="/">← Hasten to Prayer</a>
+          <button type="button" class="btn month-print" id="month-print">Skriv ut</button>
+        </div>
+        <p class="masthead-kicker" id="month-kicker">Islamiska Sunni Centret · Göteborg</p>
+        <h1 class="month-title">Månadstabell</h1>
+        <div class="month-bar" role="group" aria-label="Välj månad">
+          <button type="button" class="date-btn" id="month-prev" aria-label="Föregående månad">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <p class="month-label" id="month-label" aria-live="polite">&nbsp;</p>
+          <button type="button" class="date-btn" id="month-next" aria-label="Nästa månad">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <p class="month-status" id="month-status" role="status"></p>
+
+      <div class="month-table-wrap">
+        <table class="month-table" id="month-table">
+          <caption class="sr-only">Bönetider per dag</caption>
+          <thead>
+            <tr>
+              <th scope="col">Datum</th>
+              <th scope="col">Fajr</th>
+              <th scope="col">Soluppgång</th>
+              <th scope="col">Dhuhr</th>
+              <th scope="col">Asr</th>
+              <th scope="col">Maghrib</th>
+              <th scope="col">Isha</th>
+              <th scope="col">Hijri</th>
+            </tr>
+          </thead>
+          <tbody id="month-rows"></tbody>
+        </table>
+      </div>
+
+      <footer class="month-foot">
+        <p id="month-source">Tiderna följer Sunnicentrets tidtabell. Solens bana följer Göteborg.</p>
+      </footer>
+    </main>
+    <script type="module" src="/manad/manad.js"></script>
+  </body>
+</html>

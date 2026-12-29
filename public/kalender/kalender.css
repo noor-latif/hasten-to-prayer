@@ -1,0 +1,319 @@
+/* Bönetider · Göteborg — the year of fasting days and significant days (/kalender).
+   The front's voice (Rubik, the ground, the quiet rows) in one 460 px column: a slice of the
+   night sky with the title, the "Kommande" card, then one section per Hijri month. */
+
+.kl-page {
+  font-family: var(--font-front);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.kl {
+  display: grid;
+  gap: 18px;
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+}
+
+.kl > * {
+  padding-inline: var(--gutter);
+}
+
+.kl > .up {
+  margin-inline: var(--gutter);
+  padding-inline: 18px;
+}
+
+/* The head stands in the sky of the front, fading into the ground. */
+.kl-head {
+  display: grid;
+  gap: 6px;
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: 22px;
+  background: linear-gradient(180deg, #070d1f, #0e1935 70%, var(--ground));
+}
+
+:root[data-theme='dawn'] .kl-head {
+  background: linear-gradient(180deg, #a5bfe2, #cbdaee 70%, var(--ground));
+}
+
+.kl-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  justify-self: start;
+  min-height: 44px;
+  margin-inline-start: -8px;
+  padding-inline: 2px 8px;
+  border-radius: 10px;
+  color: var(--ink);
+  font: 500 15px/1 var(--font-front);
+  text-decoration: none;
+}
+
+.kl-back svg {
+  width: 22px;
+  height: 22px;
+}
+
+.kl-back:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.kl-title {
+  margin-top: 10px;
+  font: 600 28px/1.15 var(--font-front);
+  letter-spacing: -0.015em;
+}
+
+.kl-lede {
+  font: 400 15.5px/1.45 var(--font-front);
+  color: var(--soft);
+}
+
+/* Påminn mig: the reminders alone, one switch. Bell, title and when, the switch at the right;
+   under them the step that is missing (install, or how to allow notifications). */
+.kl-remind {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+  margin-inline: var(--gutter);
+  padding: 14px 16px;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.kl > .kl-remind {
+  padding-inline: 16px;
+}
+
+.kl-remind-ico {
+  align-self: start;
+  margin-top: 1px;
+  width: 22px;
+  height: 22px;
+  color: var(--soft);
+}
+
+.kl-remind[data-state='ok']:has(.switch[aria-checked='true']) .kl-remind-ico {
+  color: var(--gold);
+}
+
+.kl-remind-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kl-remind-title {
+  font: 600 16px/1.3 var(--font-front);
+}
+
+.kl-remind-detail {
+  font: 400 13.5px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.kl-remind .switch {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.kl-remind-note,
+.kl-remind-actions,
+.kl-remind-status {
+  grid-column: 2 / -1;
+}
+
+.kl-remind-note {
+  margin-top: 8px;
+  font: 400 14px/1.45 var(--font-front);
+  color: var(--soft);
+}
+
+.kl-remind-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kl-remind-actions:has(> :not([hidden])) {
+  margin-top: 8px;
+}
+
+.kl-remind-actions .btn {
+  font-family: var(--font-front);
+}
+
+.kl-remind-more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--ink);
+  font: 500 14px/1.3 var(--font-front);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.kl-remind [hidden] {
+  display: none;
+}
+
+.kl-remind-status {
+  font: 400 13px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+.kl-remind-status:empty {
+  display: none;
+}
+
+.kl-remind-more:focus-visible,
+.kl-foot a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.kl-status:empty {
+  display: none;
+}
+
+.kl-status {
+  font: 500 15px/1.4 var(--font-front);
+  color: var(--soft);
+}
+
+/* ── A Hijri month ── */
+
+.kl-year {
+  display: grid;
+  gap: 8px;
+}
+
+.kl-month {
+  padding-top: 18px;
+}
+
+.kl-month-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.kl-month-title {
+  font: 600 19px/1.25 var(--font-front);
+  letter-spacing: -0.01em;
+}
+
+.kl-month-span {
+  font: 400 13.5px/1.3 var(--font-front);
+  color: var(--soft);
+  white-space: nowrap;
+}
+
+.kl-row {
+  min-height: 60px;
+}
+
+.kl-when {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.kl-date {
+  font: 500 14.5px/1.3 var(--font-front);
+  color: var(--ink);
+}
+
+.kl-rel {
+  font: 400 13px/1.3 var(--font-front);
+  color: var(--soft);
+}
+
+.up-row[data-now] :is(.kl-date, .kl-rel) {
+  color: var(--gold);
+}
+
+/* A day when fasting is not allowed says so in words, not in colour alone. */
+.kl-tag {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: 500 12px/1.4 var(--font-front);
+  color: var(--soft);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+/* The month's Mondays and Thursdays: a quiet line of days under its rows. */
+.kl-weekly {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.kl-rows + .kl-weekly {
+  margin-top: 2px;
+}
+
+.kl-month-head + .kl-weekly {
+  border-top: 0;
+}
+
+.kl-weekly-cap {
+  font: 400 13px/1.3 var(--font-front);
+  color: var(--soft);
+}
+
+.kl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.kl-chips li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  font: 500 13.5px/1.35 var(--font-front);
+  color: var(--ink);
+}
+
+:root[data-theme='dawn'] .kl-chips li {
+  background: rgb(22 34 58 / 0.06);
+}
+
+.kl-chips li[data-now] {
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+
+.kl-foot {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+  font: 400 13px/1.5 var(--font-front);
+  color: var(--soft);
+}
+
+@media print {
+  .kl-head {
+    background: none;
+  }
+
+  .kl-remind {
+    display: none;
+  }
+}

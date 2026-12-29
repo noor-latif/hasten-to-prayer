@@ -1,0 +1,322 @@
+{
+  "about": "Diyanet's Hijri month starts: the Gregorian date of day 1 of each month, read from the rows with day 01 in Diyanet's religious-days tables. Fetched 2026-12-22. Add the next year's page here when Diyanet publishes it.",
+  "sources": [
+    "https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2025",
+    "https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026",
+    "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=154",
+    "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=185",
+    "https://vakithesaplama.diyanet.gov.tr/icerik.php?icerik=186"
+  ],
+  "monthStarts": [
+    {
+      "year": 1446,
+      "month": 7,
+      "start": "2025-01-01"
+    },
+    {
+      "year": 1446,
+      "month": 8,
+      "start": "2025-01-31"
+    },
+    {
+      "year": 1446,
+      "month": 9,
+      "start": "2025-03-01"
+    },
+    {
+      "year": 1446,
+      "month": 10,
+      "start": "2025-03-30"
+    },
+    {
+      "year": 1446,
+      "month": 11,
+      "start": "2025-04-29"
+    },
+    {
+      "year": 1446,
+      "month": 12,
+      "start": "2025-05-28"
+    },
+    {
+      "year": 1447,
+      "month": 1,
+      "start": "2025-06-26"
+    },
+    {
+      "year": 1447,
+      "month": 2,
+      "start": "2025-07-26"
+    },
+    {
+      "year": 1447,
+      "month": 3,
+      "start": "2025-08-24"
+    },
+    {
+      "year": 1447,
+      "month": 4,
+      "start": "2025-09-23"
+    },
+    {
+      "year": 1447,
+      "month": 5,
+      "start": "2025-10-23"
+    },
+    {
+      "year": 1447,
+      "month": 6,
+      "start": "2025-11-21"
+    },
+    {
+      "year": 1447,
+      "month": 7,
+      "start": "2025-12-21"
+    },
+    {
+      "year": 1447,
+      "month": 8,
+      "start": "2026-01-20"
+    },
+    {
+      "year": 1447,
+      "month": 9,
+      "start": "2026-02-19"
+    },
+    {
+      "year": 1447,
+      "month": 10,
+      "start": "2026-03-20"
+    },
+    {
+      "year": 1447,
+      "month": 11,
+      "start": "2026-04-18"
+    },
+    {
+      "year": 1447,
+      "month": 12,
+      "start": "2026-05-18"
+    },
+    {
+      "year": 1448,
+      "month": 1,
+      "start": "2026-06-16"
+    },
+    {
+      "year": 1448,
+      "month": 2,
+      "start": "2026-07-15"
+    },
+    {
+      "year": 1448,
+      "month": 3,
+      "start": "2026-08-14"
+    },
+    {
+      "year": 1448,
+      "month": 4,
+      "start": "2026-09-12"
+    },
+    {
+      "year": 1448,
+      "month": 5,
+      "start": "2026-10-12"
+    },
+    {
+      "year": 1448,
+      "month": 6,
+      "start": "2026-11-10"
+    },
+    {
+      "year": 1448,
+      "month": 7,
+      "start": "2026-12-10"
+    },
+    {
+      "year": 1448,
+      "month": 8,
+      "start": "2027-01-09"
+    },
+    {
+      "year": 1448,
+      "month": 9,
+      "start": "2027-02-08"
+    },
+    {
+      "year": 1448,
+      "month": 10,
+      "start": "2027-03-09"
+    },
+    {
+      "year": 1448,
+      "month": 11,
+      "start": "2027-04-08"
+    },
+    {
+      "year": 1448,
+      "month": 12,
+      "start": "2027-05-07"
+    },
+    {
+      "year": 1449,
+      "month": 1,
+      "start": "2027-06-06"
+    },
+    {
+      "year": 1449,
+      "month": 2,
+      "start": "2027-07-05"
+    },
+    {
+      "year": 1449,
+      "month": 3,
+      "start": "2027-08-03"
+    },
+    {
+      "year": 1449,
+      "month": 4,
+      "start": "2027-09-02"
+    },
+    {
+      "year": 1449,
+      "month": 5,
+      "start": "2027-10-01"
+    },
+    {
+      "year": 1449,
+      "month": 6,
+      "start": "2027-10-31"
+    },
+    {
+      "year": 1449,
+      "month": 7,
+      "start": "2027-11-29"
+    },
+    {
+      "year": 1449,
+      "month": 8,
+      "start": "2027-12-29"
+    },
+    {
+      "year": 1449,
+      "month": 9,
+      "start": "2028-01-28"
+    },
+    {
+      "year": 1449,
+      "month": 10,
+      "start": "2028-02-26"
+    },
+    {
+      "year": 1449,
+      "month": 11,
+      "start": "2028-03-27"
+    },
+    {
+      "year": 1449,
+      "month": 12,
+      "start": "2028-04-26"
+    },
+    {
+      "year": 1450,
+      "month": 1,
+      "start": "2028-05-25"
+    },
+    {
+      "year": 1450,
+      "month": 2,
+      "start": "2028-06-24"
+    },
+    {
+      "year": 1450,
+      "month": 3,
+      "start": "2028-07-23"
+    },
+    {
+      "year": 1450,
+      "month": 4,
+      "start": "2028-08-21"
+    },
+    {
+      "year": 1450,
+      "month": 5,
+      "start": "2028-09-20"
+    },
+    {
+      "year": 1450,
+      "month": 6,
+      "start": "2028-10-19"
+    },
+    {
+      "year": 1450,
+      "month": 7,
+      "start": "2028-11-18"
+    },
+    {
+      "year": 1450,
+      "month": 8,
+      "start": "2028-12-17"
+    },
+    {
+      "year": 1450,
+      "month": 9,
+      "start": "2029-01-16"
+    },
+    {
+      "year": 1450,
+      "month": 10,
+      "start": "2029-02-14"
+    },
+    {
+      "year": 1450,
+      "month": 11,
+      "start": "2029-03-16"
+    },
+    {
+      "year": 1450,
+      "month": 12,
+      "start": "2029-04-15"
+    },
+    {
+      "year": 1451,
+      "month": 1,
+      "start": "2029-05-14"
+    },
+    {
+      "year": 1451,
+      "month": 2,
+      "start": "2029-06-13"
+    },
+    {
+      "year": 1451,
+      "month": 3,
+      "start": "2029-07-13"
+    },
+    {
+      "year": 1451,
+      "month": 4,
+      "start": "2029-08-11"
+    },
+    {
+      "year": 1451,
+      "month": 5,
+      "start": "2029-09-09"
+    },
+    {
+      "year": 1451,
+      "month": 6,
+      "start": "2029-10-09"
+    },
+    {
+      "year": 1451,
+      "month": 7,
+      "start": "2029-11-07"
+    },
+    {
+      "year": 1451,
+      "month": 8,
+      "start": "2029-12-07"
+    }
+  ]
+}

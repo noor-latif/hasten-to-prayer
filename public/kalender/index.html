@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv" data-theme="dusk" data-sky="instant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b1220" />
+    <!-- Classic and synchronous on purpose: sets data-theme before the first paint. -->
+    <script src="/theme.js"></script>
+    <title>Fasta och högtider · Bönetider · Göteborg — Hasten to Prayer</title>
+    <meta
+      name="description"
+      content="Rekommenderade fastedagar och årets högtider, med dagar kvar till Ramadan och Eid. Datumen följer Diyanets kalender."
+    />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B2A4A'/%3E%3Ccircle cx='16' cy='19' r='6' fill='%23D8B173'/%3E%3Crect x='4' y='19' width='24' height='9' fill='%231B2A4A'/%3E%3Cpath d='M5 19.5h22' stroke='%23F7F4EE' stroke-opacity='.5' stroke-width='1.2'/%3E%3C/svg%3E" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Hasten" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/widget.css" />
+    <link rel="stylesheet" href="/front.css" />
+    <link rel="stylesheet" href="/upcoming.css" />
+    <link rel="stylesheet" href="/kalender/kalender.css" />
+  </head>
+  <body class="kl-page">
+    <main class="kl">
+      <header class="kl-head">
+        <a class="kl-back" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+          Hasten to Prayer
+        </a>
+        <h1 class="kl-title">Fasta och högtider</h1>
+        <p class="kl-lede">Rekommenderade fastedagar och årets högtider, ett år framåt.</p>
+      </header>
+
+      <!-- kalender.js: the next fasting day and the next Eid or event, as on the front. -->
+      <section class="up kl-up" id="kl-up" hidden></section>
+
+      <!-- Påminn mig (remind.js): the fasting and events reminders alone, the evening before. -->
+      <section class="kl-remind" id="kl-remind" aria-labelledby="remind-title">
+        <svg class="kl-remind-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.6V11a6 6 0 0 1 12 0v5.6l1.5 1.7h-15Z" /><path d="M10.2 20.9a2 2 0 0 0 3.6 0" /></svg>
+        <div class="kl-remind-text">
+          <h2 class="kl-remind-title" id="remind-title">Påminn mig</h2>
+          <p class="kl-remind-detail" id="remind-detail">Kvällen före varje fastedag och högtid, klockan 20.00.</p>
+        </div>
+        <button type="button" class="switch" id="remind-switch" role="switch" aria-checked="false" aria-labelledby="remind-title" aria-describedby="remind-detail" hidden></button>
+        <p class="kl-remind-note" id="remind-note" hidden></p>
+        <div class="kl-remind-actions">
+          <button type="button" class="btn btn-primary btn-compact" id="remind-install" hidden>Installera</button>
+          <a class="btn btn-compact" id="remind-how" href="/#home-app" hidden>Så installerar du appen</a>
+          <a class="kl-remind-more" id="remind-more" href="/#paminnelser" hidden>Välj vilka i Notiser</a>
+        </div>
+        <p class="kl-remind-status" id="remind-status" role="status"></p>
+      </section>
+
+      <p class="kl-status" id="kl-status" role="status"></p>
+
+      <!-- One section per Hijri month: its fasts, its days, its Mondays and Thursdays. -->
+      <div class="kl-year" id="kl-year" aria-busy="true"></div>
+
+      <footer class="kl-foot">
+        <p id="kl-source">Datumen följer <a href="https://vakithesaplama.diyanet.gov.tr/dinigunler.php" rel="noopener">Diyanets kalender</a>.</p>
+        <p id="kl-estimated" hidden>Datum märkta ”beräknat” har Diyanet inte publicerat än. De är beräknade och kan flyttas en dag.</p>
+      </footer>
+    </main>
+    <script type="module" src="/kalender/kalender.js"></script>
+  </body>
+</html>

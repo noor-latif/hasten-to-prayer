@@ -1,0 +1,203 @@
+/* /widget — the snapshot widget for Android "website widget" apps, and its preview on
+   /. The same calm sky as the page, in its two palettes, scoped to .snap so the preview
+   can show the chosen theme whatever the page's own theme is. Sized by container units: the apps
+   render the page at the widget's size, from about 110 px up. No motion: it is captured as a still. */
+
+.snap {
+  --font-serif: 'Lora', 'New York', ui-serif, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --ink: #f5f0e6;
+  --ink-2: #9ca9bc;
+  --gold: #e0bd82;
+  --gold-soft: rgb(216 177 115 / 0.16);
+  --line: rgb(245 240 230 / 0.13);
+  --sky-top: #0b1220;
+  --sky-low: #131d36;
+  --glow: rgb(60 80 140 / 0.2);
+
+  container-type: size;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  box-sizing: border-box;
+  padding: 0;
+  color: var(--ink);
+  color-scheme: dark;
+  background:
+    radial-gradient(120% 70% at 50% 108%, var(--glow), transparent 70%),
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-low) 100%);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+.snap *,
+.snap *::before,
+.snap *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.snap[data-tone='light'] {
+  --ink: #16223a;
+  --ink-2: #4f5d70;
+  --gold: #6f4d1c;
+  --gold-soft: rgb(196 154 92 / 0.2);
+  --line: rgb(22 34 58 / 0.12);
+  color-scheme: light;
+}
+
+/* The sky by phase (from the page's palettes). */
+.snap[data-phase='dawn'] { --sky-top: #0e1730; --sky-low: #1a2340; --glow: rgb(140 98 130 / 0.32); }
+.snap[data-phase='sunrise'] { --sky-top: #101a35; --sky-low: #222a45; --glow: rgb(214 132 98 / 0.35); }
+.snap[data-phase='low'] { --sky-top: #111c36; --sky-low: #212a42; --glow: rgb(206 156 88 / 0.29); }
+.snap[data-phase='day'] { --sky-top: #0f1a33; --sky-low: #16233f; --glow: rgb(120 160 210 / 0.25); }
+.snap[data-phase='sunset'] { --sky-top: #10182f; --sky-low: #21243f; --glow: rgb(200 104 92 / 0.35); }
+.snap[data-phase='dusk'] { --sky-top: #0d1529; --sky-low: #161d38; --glow: rgb(110 82 140 / 0.29); }
+.snap[data-tone='light'] { --sky-top: #f1f6fb; --sky-low: #dbe7f3; --glow: rgb(190 214 238 / 0.45); }
+.snap[data-tone='light'][data-phase='dawn'] { --sky-top: #f4f8fd; --sky-low: #e3e8f5; --glow: rgb(240 206 214 / 0.5); }
+.snap[data-tone='light'][data-phase='sunrise'] { --sky-top: #f8f7f2; --sky-low: #f8e5d3; --glow: rgb(244 196 160 / 0.42); }
+.snap[data-tone='light'][data-phase='low'] { --sky-top: #f9f8f2; --sky-low: #f5e9d2; --glow: rgb(238 202 144 / 0.42); }
+.snap[data-tone='light'][data-phase='day'] { --sky-top: #f8fafc; --sky-low: #e3eef6; --glow: rgb(255 250 236 / 0.5); }
+.snap[data-tone='light'][data-phase='sunset'] { --sky-top: #f8f4f1; --sky-low: #f4dfd1; --glow: rgb(232 166 136 / 0.4); }
+.snap[data-tone='light'][data-phase='dusk'] { --sky-top: #f2f5fb; --sky-low: #e0e5f3; --glow: rgb(200 192 222 / 0.42); }
+
+/* ── The hero: eyebrow, name, time, Iqamah ── */
+.snap-hero {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.snap-eyebrow {
+  color: var(--ink-2);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snap[data-state='iqamah'] .snap-eyebrow {
+  color: var(--gold);
+}
+
+.snap-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.snap-time {
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--gold);
+}
+
+.snap-iqamah {
+  color: var(--ink-2);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.snap[data-state='unavailable'] .snap-time {
+  color: var(--ink-2);
+}
+
+/* small: the hero alone, centred in the square. */
+.snap > .snap-body {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+}
+
+.snap[data-size='small'] > .snap-body {
+  padding: 9cqmin 10cqmin;
+}
+.snap[data-size='small'] .snap-eyebrow { font-size: max(11px, 7cqmin); }
+.snap[data-size='small'] .snap-name { font-size: max(15px, 14cqmin); margin-top: 2cqmin; }
+.snap[data-size='small'] .snap-time { font-size: max(24px, 27cqmin); margin-top: 1cqmin; }
+.snap[data-size='small'] .snap-iqamah { font-size: max(11px, 8cqmin); margin-top: 3cqmin; }
+
+/* medium: the hero left, the day's prayers right. */
+.snap[data-size='medium'] > .snap-body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  column-gap: 7cqw;
+  padding: 9cqh 7cqw;
+}
+.snap[data-size='medium'] .snap-eyebrow { font-size: max(11px, 7.5cqh); }
+.snap[data-size='medium'] .snap-name { font-size: max(15px, 14cqh); margin-top: 2cqh; }
+.snap[data-size='medium'] .snap-time { font-size: max(24px, 26cqh); margin-top: 1cqh; }
+.snap[data-size='medium'] .snap-iqamah { font-size: max(11px, 8cqh); margin-top: 3cqh; }
+
+/* large: the hero on top, the list with Iqamah below, the date at the foot. */
+.snap[data-size='large'] > .snap-body {
+  grid-template-rows: auto 1fr auto;
+  row-gap: 5cqh;
+  padding: 8cqw 8cqw 6cqw;
+}
+.snap[data-size='large'] .snap-hero { align-content: start; }
+.snap[data-size='large'] .snap-eyebrow { font-size: max(11px, 4cqw); }
+.snap[data-size='large'] .snap-name { font-size: max(15px, 8cqw); margin-top: 1cqw; }
+.snap[data-size='large'] .snap-time { font-size: max(24px, 15cqw); margin-top: 0.5cqw; }
+.snap[data-size='large'] .snap-iqamah { font-size: max(11px, 4.4cqw); margin-top: 1.5cqw; }
+
+/* ── The list ── */
+.snap-list {
+  list-style: none;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+}
+
+.snap-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.8em;
+  padding: 0.18em 0.55em;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.snap-list li[data-state='past'] { color: var(--ink-2); }
+.snap-list li[data-state='next'] { background: var(--gold-soft); color: var(--gold); font-weight: 700; }
+.snap-row-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.snap[data-size='medium'] .snap-list { font-size: max(11px, 8.6cqh); }
+.snap[data-size='large'] .snap-list { font-size: max(12px, 4.6cqw); align-content: start; gap: 0.1em; }
+.snap[data-size='large'] .snap-list li { grid-template-columns: minmax(0, 1fr) auto 3.4em; padding: 0.32em 0.7em; }
+.snap-list li.snap-head { color: var(--ink-2); font-size: 0.72em; font-weight: 600; padding-block: 0 0.2em; }
+.snap-head .snap-row-time { text-align: right; }
+.snap-row-iqamah { text-align: right; color: var(--ink-2); font-weight: 500; }
+.snap-list li[data-state='next'] .snap-row-iqamah { color: inherit; }
+
+.snap-date {
+  color: var(--ink-2);
+  font-size: max(11px, 3.6cqw);
+  font-weight: 600;
+}
+
+/* The standalone page fills the app's widget slot edge to edge. */
+html:has(> body.snap-page),
+body.snap-page {
+  margin: 0;
+  height: 100%;
+  background: #0b1220;
+}
+body.snap-page .snap {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+}
+
+@media (forced-colors: active) {
+  .snap-list li[data-state='next'] { border: 1px solid Highlight; }
+}

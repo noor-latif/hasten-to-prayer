@@ -1,0 +1,382 @@
+/* Bönetider · Göteborg — the printable month table (/manad).
+   Uses the shared tokens and controls from widget.css (Skymning and Gryning). */
+
+.month-sheet {
+  width: min(100% - 28px, 760px);
+  margin-inline: auto;
+  padding: max(24px, env(safe-area-inset-top)) 0 max(40px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 18px;
+}
+
+.month-head {
+  display: grid;
+  gap: 6px;
+}
+
+.month-head-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.month-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 4px;
+  border-radius: 8px;
+  color: var(--ink-2);
+  font: 600 13px/1 var(--font-sans);
+  text-decoration: none;
+}
+
+.month-back:hover {
+  color: var(--ink);
+}
+
+.month-print {
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.month-title {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.month-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.month-label {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.month-label::first-letter {
+  text-transform: uppercase;
+}
+
+.month-status {
+  min-height: 1.2em;
+  margin-top: -8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.month-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.month-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.month-table th {
+  padding: 11px 8px;
+  font: 700 10.5px/1.2 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.month-table td {
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.month-table th:first-child,
+.month-table td:first-child {
+  text-align: left;
+  padding-left: 14px;
+}
+
+.month-table th:last-child,
+.month-table td:last-child {
+  text-align: left;
+  padding-right: 14px;
+}
+
+.month-table .mt-date {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.mt-weekday {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.month-table .mt-hijri {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.month-table tbody tr[data-today='true'] {
+  background: var(--gold-soft);
+}
+
+.month-table tbody tr[data-today='true'] :is(.mt-date, .mt-weekday, .mt-day) {
+  color: var(--gold);
+}
+
+.month-foot {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.month-foot p {
+  max-width: 62ch;
+}
+
+.month-back:focus-visible,
+.month-print:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .month-table {
+    font-size: 10.5px;
+  }
+  .month-table th {
+    padding: 8px 2px;
+    font-size: 8.5px;
+    letter-spacing: 0.02em;
+    white-space: normal;
+  }
+  .month-table td {
+    padding: 7px 2px;
+  }
+  .month-table th:first-child,
+  .month-table td:first-child {
+    padding-left: 7px;
+  }
+  .month-table th:last-child,
+  .month-table td:last-child {
+    padding-right: 7px;
+  }
+  .month-table .mt-hijri {
+    font-size: 9.5px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Print: one A4 portrait page, black on white, the whole month on the sheet. */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  :root,
+  :root[data-theme='dawn'],
+  :root[data-theme='dusk'] {
+    color-scheme: light;
+    --ink: #000;
+    --ink-2: #000;
+    --line: #000;
+    --line-strong: #000;
+    --gold: #000;
+    --gold-soft: transparent;
+    --canvas: #fff;
+    --surface: #fff;
+    --shadow: none;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    min-height: 0;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .month-sheet {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    display: block;
+  }
+
+  .month-head {
+    display: block;
+    margin-bottom: 2.5mm;
+  }
+
+  .month-head-top,
+  .month-status {
+    display: none !important;
+  }
+
+  .masthead-kicker {
+    margin-bottom: 0.6mm;
+    color: #000;
+    font-size: 7.5pt;
+    letter-spacing: 0.14em;
+  }
+
+  .month-title {
+    font-size: 15pt;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+
+  .month-bar {
+    display: block;
+    margin-top: 0.8mm;
+  }
+
+  .month-bar .date-btn {
+    display: none !important;
+  }
+
+  .month-label {
+    text-align: left;
+    font-size: 11pt;
+    line-height: 1.2;
+    color: #000;
+  }
+
+  .month-table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .month-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 9pt;
+    line-height: 1.15;
+    color: #000;
+  }
+
+  .month-table thead {
+    display: table-header-group;
+  }
+
+  .month-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .month-table th {
+    padding: 0.9mm 0.7mm;
+    border-bottom: 0.4mm solid #000;
+    color: #000;
+    font-size: 7pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .month-table th:nth-child(1) {
+    width: 12%;
+  }
+  .month-table th:nth-child(2) {
+    width: 9%;
+  }
+  .month-table th:nth-child(3) {
+    width: 15%;
+  }
+  .month-table th:nth-child(4) {
+    width: 9%;
+  }
+  .month-table th:nth-child(5) {
+    width: 9%;
+  }
+  .month-table th:nth-child(6) {
+    width: 11%;
+  }
+  .month-table th:nth-child(7) {
+    width: 9%;
+  }
+  .month-table th:nth-child(8) {
+    width: 26%;
+  }
+
+  .month-table td {
+    padding: 0.75mm 0.7mm;
+    border-top: 0.15mm solid #000;
+    white-space: nowrap;
+    color: #000;
+  }
+
+  .month-table th:first-child,
+  .month-table td:first-child {
+    padding-left: 0.7mm;
+  }
+
+  .month-table th:last-child,
+  .month-table td:last-child {
+    padding-right: 0.7mm;
+  }
+
+  .month-table tbody tr[data-today='true'] {
+    background: transparent;
+    font-weight: 700;
+  }
+
+  .month-table tbody tr[data-today='true'] :is(.mt-date, .mt-weekday, .mt-day) {
+    color: #000;
+  }
+
+  .month-table .mt-date {
+    color: #000;
+  }
+
+  .mt-weekday,
+  .mt-hijri {
+    color: #000;
+    font-size: 8.5pt;
+  }
+
+  .month-foot {
+    margin-top: 1.8mm;
+    color: #000;
+    font-size: 7pt;
+    line-height: 1.3;
+  }
+
+  .month-foot p {
+    max-width: none;
+  }
+}
