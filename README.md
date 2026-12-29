@@ -2,7 +2,7 @@
 
 **Hasten to prayer, hasten to success.**
 
-For a live working deployment, check fajr.se/bonetider
+For a live working deployment, check https://fajr.se/bonetider
 
 Prayer times for Göteborg as an installable web app: today's timetable, the next prayer counting
 down, the sun's path over the city, a printable month table, and the year's fasting days and
